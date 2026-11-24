@@ -8,7 +8,8 @@ const jetbrains = JetBrains_Mono({ subsets: ["latin"], variable: "--font-jetbrai
 
 export const metadata: Metadata = {
   title: `${profile.name} | Propulsion & UAV Engineering`,
-  description: "MSc Propulsion & Energetics student at ISAE-ENSMA: heat-transfer research, propulsion and CFD, and award-winning autonomous UAVs. Seeking a six-month internship from March 2027.",
+  description: "MSc Propulsion & Energetics student at ISAE-ENSMA: heat-transfer research, propulsion and CFD, and award-winning autonomous UAVs. Seeking a 6-month end-of-studies internship from 1 March 2027.",
+  openGraph: { title: `${profile.name} | Propulsion & UAV Engineering`, type: "website" },
 };
 
 export const viewport: Viewport = {

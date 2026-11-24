@@ -19,7 +19,7 @@ import { PLUME_FRAG, PLUME_VERT, plumeUniforms } from "./shaders";
   on the supersonic step it hot-fires with a shock-diamond plume.
 */
 
-const N = chapters.rocket.steps.length;
+const N = chapters.propulsion.steps.length;
 const MODEL_URL = "/models/raptor.glb";
 useGLTF.preload(MODEL_URL, false, true);
 
@@ -35,9 +35,10 @@ const KEYS: [THREE.Vector3, THREE.Vector3][] = [
   [new THREE.Vector3(-3.1, 0.9, 3.9), new THREE.Vector3(0, 0.25, 0)],
   [new THREE.Vector3(3.0, -1.4, 4.6), new THREE.Vector3(0, -1.2, 0)],
   [new THREE.Vector3(5.2, 0.6, 8.6), new THREE.Vector3(0, -0.4, 0)],
+  [new THREE.Vector3(-3.8, 0.5, 6.2), new THREE.Vector3(0, -0.1, 0)],
 ];
 // Hot-fire amount per step.
-const FIRE = [0, 0, 0, 1, 0.55];
+const FIRE = [0, 0, 0, 1, 0.55, 0];
 
 function Raptor({ heat }: { heat: React.RefObject<number> }) {
   const { scene } = useGLTF(MODEL_URL, false, true);

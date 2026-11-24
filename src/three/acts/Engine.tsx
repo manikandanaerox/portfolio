@@ -23,7 +23,7 @@ import { DOT_FRAG, DOT_VERT, FLAME_FRAG, FLAME_VERT, PLUME_FRAG, PLUME_VERT, fla
   Scrolling flies the camera from station to station.
 */
 
-const N = chapters.propulsion.steps.length;
+const N = chapters.atrex.steps.length;
 
 // Duct outer wall (flow passage) and centre body, as (x, r) control points.
 const WALL: [number, number][] = [

@@ -2,40 +2,65 @@
 
 import { useEffect, useRef, useState } from "react";
 import { motion, useMotionValue, useReducedMotion, useSpring, useTransform, type MotionValue } from "motion/react";
+import { useRouter } from "next/navigation";
 import {
   RocketLaunchIcon, UserIcon, FlameIcon, FanIcon, DroneIcon, CameraIcon, PathIcon, PaperPlaneTiltIcon, SunIcon, MoonIcon,
+  HouseIcon, SquaresFourIcon, WrenchIcon, AirplaneTiltIcon,
   type Icon,
 } from "@phosphor-icons/react";
-import { SECTION_IDS, type SectionId } from "../lib/stage";
 import { scrollToId } from "../lib/scroll";
 import { setTheme, useTheme } from "../lib/theme";
 
-const ITEMS: { id: SectionId; label: string; icon: Icon }[] = [
-  { id: "home", label: "Launch", icon: RocketLaunchIcon },
-  { id: "about", label: "About", icon: UserIcon },
-  { id: "rocket", label: "Propulsion", icon: FlameIcon },
-  { id: "propulsion", label: "ATREX study", icon: FanIcon },
-  { id: "uav", label: "UAV", icon: DroneIcon },
-  { id: "gallery", label: "Photos", icon: CameraIcon },
-  { id: "journey", label: "Experience", icon: PathIcon },
-  { id: "contact", label: "Contact", icon: PaperPlaneTiltIcon },
-];
+/*
+  The dock follows the page: the home page lists its sections and the two tracks
+  (which are pages); each track page lists its own sections plus a way home.
+  An item with `href` navigates to another page, otherwise it scrolls to #id.
+*/
+export type DockPage = "home" | "drones" | "propulsion";
+type Item = { id: string; label: string; icon: Icon; href?: string };
 
-function useActiveSection() {
-  const [active, setActive] = useState<SectionId>("home");
+const ITEMS: Record<DockPage, Item[]> = {
+  home: [
+    { id: "home", label: "Launch", icon: RocketLaunchIcon },
+    { id: "about", label: "About", icon: UserIcon },
+    { id: "tracks", label: "Two tracks", icon: SquaresFourIcon },
+    { id: "contact", label: "Contact", icon: PaperPlaneTiltIcon },
+  ],
+  drones: [
+    { id: "top", label: "Home", icon: HouseIcon, href: "/" },
+    { id: "drones", label: "Drone projects", icon: DroneIcon },
+    { id: "skills", label: "Tools", icon: WrenchIcon },
+    { id: "gallery", label: "Photos", icon: CameraIcon },
+    { id: "pilot", label: "Pilot", icon: AirplaneTiltIcon },
+    { id: "journey", label: "Experience", icon: PathIcon },
+    { id: "contact", label: "Contact", icon: PaperPlaneTiltIcon },
+  ],
+  propulsion: [
+    { id: "top", label: "Home", icon: HouseIcon, href: "/" },
+    { id: "propulsion", label: "Projects", icon: FlameIcon },
+    { id: "atrex", label: "ATREX study", icon: FanIcon },
+    { id: "skills", label: "Tools", icon: WrenchIcon },
+    { id: "journey", label: "Experience", icon: PathIcon },
+    { id: "contact", label: "Contact", icon: PaperPlaneTiltIcon },
+  ],
+};
+
+function useActiveSection(ids: string[]) {
+  const [active, setActive] = useState<string>(ids[0]);
   useEffect(() => {
     const io = new IntersectionObserver(
       (entries) => {
-        for (const e of entries) if (e.isIntersecting) setActive(e.target.id as SectionId);
+        for (const e of entries) if (e.isIntersecting) setActive(e.target.id);
       },
       { rootMargin: "-45% 0px -50% 0px" },
     );
-    SECTION_IDS.forEach((id) => {
+    ids.forEach((id) => {
       const el = document.getElementById(id);
       if (el) io.observe(el);
     });
     return () => io.disconnect();
-  }, []);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [ids.join("|")]);
   return active;
 }
 
@@ -79,8 +104,10 @@ function DockButton({
   );
 }
 
-export function Dock() {
-  const active = useActiveSection();
+export function Dock({ page }: { page: DockPage }) {
+  const items = ITEMS[page];
+  const router = useRouter();
+  const active = useActiveSection(items.filter((i) => !i.href).map((i) => i.id));
   const theme = useTheme();
   const mouseX = useMotionValue(Infinity);
   const reduce = useReducedMotion();
@@ -98,8 +125,8 @@ export function Dock() {
         onMouseLeave={() => mouseX.set(Infinity)}
         className="glass glass-solid flex items-center gap-0.5 rounded-[14px] p-1.5 md:gap-1"
       >
-        {ITEMS.map(({ id, label, icon: I }) => (
-          <DockButton key={id} mouseX={mouseX} label={label} active={active === id} onClick={() => scrollToId(id)}>
+        {items.map(({ id, label, icon: I, href }) => (
+          <DockButton key={id} mouseX={mouseX} label={label} active={!href && active === id} onClick={() => (href ? router.push(href) : scrollToId(id))}>
             <I size={19} weight={active === id ? "fill" : "regular"} />
           </DockButton>
         ))}

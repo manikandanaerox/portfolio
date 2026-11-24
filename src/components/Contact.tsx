@@ -23,7 +23,10 @@ function validate(d: { name: string; email: string; message: string }): Errors {
 const input =
   "w-full rounded-[10px] border bg-surface px-4 py-3 text-ink placeholder:text-muted/80 transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-accent/40";
 
-export function Contact() {
+export type CvLink = { label: string; href: string };
+
+/** Contact form and CV buttons. Each page passes its own CV first, so it works alone when sent as a link. */
+export function Contact({ cvs }: { cvs: CvLink[] }) {
   const [data, setData] = useState({ name: "", email: "", message: "" });
   const [errors, setErrors] = useState<Errors>({});
   const [sent, setSent] = useState(false);
@@ -69,11 +72,25 @@ export function Contact() {
             </a>
             <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm text-muted">
               <span>{profile.location}</span>
-              <a href={profile.cv} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 font-medium text-ink transition-colors hover:text-accent">
-                <FileTextIcon size={16} weight="bold" />
-                View CV (PDF)
-              </a>
+              <span>Open to relocate in France and Europe</span>
             </div>
+            <ul className="mt-5 flex flex-wrap gap-3">
+              {cvs.map((c, i) => (
+                <li key={c.label}>
+                  <a
+                    href={c.href}
+                    target="_blank"
+                    rel="noreferrer"
+                    className={`inline-flex items-center gap-2 rounded-[10px] border px-4 py-2.5 text-sm font-medium transition duration-300 ease-out-expo hover:-translate-y-0.5 ${
+                      i === 0 ? "border-accent bg-accent text-accent-ink" : "border-line-strong text-ink hover:border-accent hover:text-accent"
+                    }`}
+                  >
+                    <FileTextIcon size={16} weight="bold" />
+                    {c.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
           </Reveal>
 
           <Reveal delay={0.1}>

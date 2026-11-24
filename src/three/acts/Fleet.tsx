@@ -28,7 +28,7 @@ import { uavShow } from "../../lib/uavShow";
   pusher spools, turns are banked.
 */
 
-const N = chapters.uav.steps.length;
+const N = chapters.drones.steps.length;
 const G = 12; // gravity, scaled to scene units
 const SUBSTEP = 1 / 180;
 const Y = new THREE.Vector3(0, 1, 0);

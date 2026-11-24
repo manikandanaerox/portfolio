@@ -1,31 +1,23 @@
-import { ClientEffects } from "@/components/ClientEffects";
-import { SceneLoader } from "@/components/SceneLoader";
-import { Dock } from "@/components/Dock";
+import { Shell } from "@/components/Shell";
 import { Hero } from "@/components/Hero";
 import { About } from "@/components/About";
-import { AircraftEngine, RocketEngine, Uav } from "@/components/Chapters";
-import { Gallery } from "@/components/Gallery";
-import { Journey } from "@/components/Journey";
-import { Toolchain } from "@/components/Toolchain";
+import { TrackCards } from "@/components/TrackCards";
 import { Contact } from "@/components/Contact";
+import { profile, tracks } from "@/content";
 
 export default function Home() {
   return (
-    <div className="grain relative">
-      <ClientEffects />
-      <SceneLoader />
-      <Dock />
-      <main className="relative z-10">
-        <Hero />
-        <About />
-        <RocketEngine />
-        <AircraftEngine />
-        <Uav />
-        <Gallery />
-        <Journey />
-        <Toolchain />
-        <Contact />
-      </main>
-    </div>
+    <Shell page="home">
+      <Hero />
+      <About />
+      <TrackCards />
+      <Contact
+        cvs={[
+          { label: tracks.drones.cvLabel, href: profile.cv.drones },
+          { label: tracks.propulsion.cvLabel, href: profile.cv.propulsion },
+          { label: "Download CV (General)", href: profile.cv.general },
+        ]}
+      />
+    </Shell>
   );
 }

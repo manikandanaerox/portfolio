@@ -2,8 +2,9 @@
 
 import { useRef, useState } from "react";
 import { AnimatePresence, motion, useMotionValueEvent, useReducedMotion, useScroll, useTransform, type Variants } from "motion/react";
-import { FileTextIcon, GithubLogoIcon, LinkedinLogoIcon, type Icon } from "@phosphor-icons/react";
-import { hero, launch, profile } from "../content";
+import Link from "next/link";
+import { ArrowRightIcon, FileTextIcon, GithubLogoIcon, LinkedinLogoIcon, type Icon } from "@phosphor-icons/react";
+import { hero, launch, profile, tracks } from "../content";
 import { Img } from "./Img";
 import { LaunchQuotes } from "./LaunchQuotes";
 
@@ -49,6 +50,8 @@ export function Hero() {
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
   const introOpacity = useTransform(scrollYProgress, [0, 0.06, 0.13], [1, 1, 0]);
   const introY = useTransform(scrollYProgress, [0, 0.13], [0, -48]);
+  // The faded intro must not keep catching clicks meant for what is behind it.
+  const introEvents = useTransform(introOpacity, (v) => (v < 0.2 ? "none" : "auto"));
   const [event, setEvent] = useState(-1);
 
   useMotionValueEvent(scrollYProgress, "change", (p) => {
@@ -73,7 +76,7 @@ export function Hero() {
           className="pointer-events-none absolute inset-x-0 bottom-0 h-[62%] bg-gradient-to-t from-bg via-bg/75 to-transparent md:inset-y-0 md:left-0 md:right-auto md:h-auto md:w-[58%] md:bg-gradient-to-r"
         />
 
-        <motion.div style={{ opacity: introOpacity, y: introY }} className="relative mx-auto flex h-full w-full max-w-[1400px] flex-col justify-end px-5 pb-24 md:justify-center md:px-10 md:pb-0">
+        <motion.div style={{ opacity: introOpacity, y: introY, pointerEvents: introEvents }} className="relative mx-auto flex h-full w-full max-w-[1400px] flex-col justify-end px-5 pb-24 md:justify-center md:px-10 md:pb-0">
           <motion.div variants={container} initial="hidden" animate="show" className="max-w-[40rem]">
             {/* Portrait and name read as one unit, like a crew portrait with its caption */}
             <motion.div variants={item} className="flex items-end gap-4 md:gap-5">
@@ -89,8 +92,23 @@ export function Hero() {
             <motion.p variants={item} className="mt-5 max-w-[46ch] text-sm leading-relaxed text-muted md:text-lg">
               {hero.sub}
             </motion.p>
-            <motion.div variants={item} className="mt-7 flex flex-wrap items-center gap-3">
-              <a href={profile.cv} target="_blank" rel="noreferrer" aria-label="Open CV (PDF)" title="CV" className={ICON_LINK}>
+            <motion.p variants={item} className="mt-4 max-w-[52ch] font-mono text-xs leading-relaxed text-ink md:text-sm">
+              <span className="text-accent">&#9679;</span> {profile.availability}
+            </motion.p>
+            <motion.div variants={item} className="mt-6 flex flex-wrap gap-3">
+              {([tracks.drones, tracks.propulsion] as const).map((t) => (
+                <Link
+                  key={t.id}
+                  href={t.href}
+                  className="group inline-flex items-center gap-2 rounded-[12px] bg-accent px-5 py-3.5 text-sm font-semibold text-accent-ink transition duration-300 ease-out-expo hover:-translate-y-0.5 active:translate-y-px md:text-base"
+                >
+                  {t.button}
+                  <ArrowRightIcon size={18} weight="bold" className="transition-transform duration-300 group-hover:translate-x-1" />
+                </Link>
+              ))}
+            </motion.div>
+            <motion.div variants={item} className="mt-5 flex flex-wrap items-center gap-3">
+              <a href={profile.cv.general} target="_blank" rel="noreferrer" aria-label="Open CV (PDF)" title="CV" className={ICON_LINK}>
                 <FileTextIcon size={22} weight="regular" />
               </a>
               {profile.socials.map((s) => {

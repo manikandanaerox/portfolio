@@ -13,7 +13,7 @@ const p = (n: number, w: number, h: number, tag: string, caption: string): Photo
   caption,
 });
 
-export const photos: Photo[] = [
+const all: Photo[] = [
   p(1, 1100, 825, "Flying", "At the airfield"),
   p(2, 825, 1100, "Flying", "In the cockpit"),
   p(3, 1100, 825, "Flying", "Airborne"),
@@ -36,3 +36,6 @@ export const photos: Photo[] = [
   p(20, 825, 1100, "Off duty", "Paris"),
   p(21, 866, 1100, "Off duty", "Downtime"),
 ];
+
+/** The drones page strip: flying, building and testing only (the off-duty photos are left out). */
+export const photos: Photo[] = all.filter((x) => x.tag !== "Off duty");

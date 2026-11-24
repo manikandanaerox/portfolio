@@ -2,7 +2,7 @@
 
 import { useRef } from "react";
 import { motion, useScroll, useSpring } from "motion/react";
-import { education, journey, languages, leadership, otherProjects } from "../content";
+import { education, journey, languages, leadership } from "../content";
 import { OrgLogos } from "./OrgLogo";
 import { Reveal } from "./Reveal";
 
@@ -41,20 +41,7 @@ export function Journey() {
           </ol>
         </div>
         <div className="mt-6 md:col-span-4 md:col-start-9 md:mt-0">
-          <Reveal className="grid grid-cols-1 gap-10 border-t border-line pt-10 sm:grid-cols-2 md:grid-cols-1 md:border-t-0 md:pt-[11rem]">
-            <div>
-              <h3 className="font-mono text-sm text-accent">Other projects</h3>
-              <ul className="mt-4 grid gap-3">
-                {otherProjects.map((e) => (
-                  <li key={e.title}>
-                    <p className="font-medium leading-snug">{e.title}</p>
-                    <p className="text-sm text-muted">
-                      {e.where}, {e.when}
-                    </p>
-                  </li>
-                ))}
-              </ul>
-            </div>
+          <Reveal className="grid grid-cols-1 gap-10 border-t border-line pt-10 sm:grid-cols-2 md:grid-cols-1 md:border-t-0 md:pt-[4rem]">
             <div>
               <h3 className="font-mono text-sm text-accent">Leadership</h3>
               <ul className="mt-4 grid gap-3">

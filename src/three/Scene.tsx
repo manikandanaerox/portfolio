@@ -9,7 +9,7 @@ import { EngineAct } from "./acts/Engine";
 import { FleetAct } from "./acts/Fleet";
 
 /*
-  One WebGL canvas, fixed behind the page, drawing four acts. Each act is a drei
+  One WebGL canvas, fixed behind the page, drawing up to four acts (each page mounts only the ones it has). Each act is a drei
   <View> that tracks its section's sticky stage: the act renders only into that
   rectangle, so it scrolls in and out with its section and costs nothing while
   off screen. When no act is on screen the frame loop stops entirely.
@@ -17,9 +17,9 @@ import { FleetAct } from "./acts/Fleet";
 
 const ACTS = [
   { id: "home", stage: "home-stage", Act: LaunchAct },
-  { id: "rocket", stage: "rocket-stage", Act: RocketEngineAct },
-  { id: "propulsion", stage: "propulsion-stage", Act: EngineAct },
-  { id: "uav", stage: "uav-stage", Act: FleetAct },
+  { id: "propulsion", stage: "propulsion-stage", Act: RocketEngineAct },
+  { id: "atrex", stage: "atrex-stage", Act: EngineAct },
+  { id: "drones", stage: "drones-stage", Act: FleetAct },
 ] as const;
 
 /** Clears the whole canvas before the views draw (they only clear their own rects). */
