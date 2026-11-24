@@ -29,13 +29,15 @@ export function TrackCards() {
                       </li>
                     ))}
                   </ul>
-                  <Link
-                    href={t.href}
-                    className="group mt-8 inline-flex w-fit items-center gap-2 rounded-[12px] bg-accent px-5 py-3.5 text-sm font-semibold text-accent-ink transition duration-300 ease-out-expo hover:-translate-y-0.5 active:translate-y-px md:mt-auto md:text-base"
-                  >
-                    {t.button}
-                    <ArrowRightIcon size={18} weight="bold" className="transition-transform duration-300 group-hover:translate-x-1" />
-                  </Link>
+                  <div className="mt-auto pt-8">
+                    <Link
+                      href={t.href}
+                      className="group inline-flex w-fit items-center gap-2 rounded-[12px] bg-accent px-5 py-3.5 text-sm font-semibold text-accent-ink transition duration-300 ease-out-expo hover:-translate-y-0.5 active:translate-y-px md:text-base"
+                    >
+                      {t.button}
+                      <ArrowRightIcon size={18} weight="bold" className="transition-transform duration-300 group-hover:translate-x-1" />
+                    </Link>
+                  </div>
                 </Reveal>
               </li>
             );
