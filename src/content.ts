@@ -22,8 +22,8 @@ export const profile = {
   */
   cv: {
     general: "/Manikandan_Shanmugam_Resume_Aerospace_General.pdf",
-    drones: "/Manikandan_Shanmugam_Resume_Aerospace_General.pdf", // TODO CV3: "/Manikandan_Shanmugam_CV_Drones.pdf"
-    propulsion: "/Manikandan_Shanmugam_Resume_Aerospace_General.pdf", // TODO CV2: "/Manikandan_Shanmugam_CV_Propulsion.pdf"
+    drones: "/Manikandan_Shanmugam_CV_UAV_Drone.pdf", // TODO CV3: "/Manikandan_Shanmugam_CV_Drones.pdf"
+    propulsion: "/public/Manikandan_Shanmugam_CV_Propulsion.pdf", // TODO CV2: "/Manikandan_Shanmugam_CV_Propulsion.pdf"
   },
   availability: "6-month end-of-studies internship from 1 March 2027 · Poitiers · open to relocate in France and Europe",
   socials: [
